@@ -1,0 +1,53 @@
+### Library API. VS Code REST Client or IntelliJ HTTP client: click "Send request".
+@base = http://localhost:8080
+
+### List
+GET {{base}}/api/books
+
+### Search
+GET {{base}}/api/books?q=clean
+
+### One book
+GET {{base}}/api/books/B001
+
+### Not found (404 problem details)
+GET {{base}}/api/books/B999
+
+### Create (201)
+POST {{base}}/api/books
+Content-Type: application/json
+
+{"id": "B101", "title": "Monsoon Data Stories", "author": "R. Kulkarni", "category": "Data", "publishedYear": 2021}
+
+### Invalid (400 with errors per field)
+POST {{base}}/api/books
+Content-Type: application/json
+
+{"id": "X1", "title": "", "author": "Someone", "category": "Data", "publishedYear": 3000}
+
+### Update (200)
+PUT {{base}}/api/books/B101
+Content-Type: application/json
+
+{"id": "B101", "title": "Monsoon Data Stories (2nd edition)", "author": "R. Kulkarni", "category": "Data", "publishedYear": 2024}
+
+### Borrow (200, due date 14 days from today)
+POST {{base}}/api/books/B001/borrow
+Content-Type: application/json
+
+{"memberId": "M101"}
+
+### Borrow again (409)
+POST {{base}}/api/books/B001/borrow
+Content-Type: application/json
+
+{"memberId": "M102"}
+
+### Return (200)
+POST {{base}}/api/books/B001/return
+
+### Delete a borrowed book (409)
+DELETE {{base}}/api/books/B002
+
+### Delete (204)
+DELETE {{base}}/api/books/B101
